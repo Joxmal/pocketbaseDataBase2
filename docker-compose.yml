@@ -9,10 +9,17 @@ services:
     ports:
       - "8090:8090"
     volumes:
-      # Mapea la carpeta local ./pb_data a /pb/pb_data en el contenedor
-      - ./pb_data:/pb/pb_data
-      # Mapea la carpeta local ./hooks a /pb/pb_hooks en el contenedor
-      - ./hooks:/pb/pb_hooks
-      # Mapea la carpeta local ./pb_migrations a /pb/pb_migrations en el contenedor
-      - ./pb_migrations:/pb/pb_migrations
-# La sección "volumes:" de abajo se elimina porque estamos usando Bind Mounts (rutas con ./)
+      - pb_data_vol:/pb/pb_data
+      - pb_hooks_vol:/pb/pb_hooks
+      - pb_migrations_vol:/pb/pb_migrations
+
+    networks:
+      - dokploy-network
+volumes:
+  pb_data_vol:
+  pb_hooks_vol:
+  pb_migrations_vol:
+
+networks:
+  dokploy-network:
+    external: true
